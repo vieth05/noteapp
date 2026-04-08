@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "793448278758",
+    "project_id": "mynoteskeepingapp",
+    "storage_bucket": "mynoteskeepingapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:793448278758:android:bf2aa60c0c26985f012927",
+        "android_client_info": {
+          "package_name": "com.example.mynoteskeepingapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDOUE8amjYkF99l4WoYwNDtYtTl4fFyFDw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,14 +1,22 @@
 package com.example.mynoteskeepingapp;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.Window;
 import android.widget.SearchView;
 import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -27,11 +35,13 @@ import com.example.mynoteskeepingapp.activity.InsertNotesActivity;
 import com.example.mynoteskeepingapp.model.Notes;
 import com.example.mynoteskeepingapp.viewmodel.NotesViewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
+    private static final int NOTIFICATION_PERMISSION_CODE = 1001;
 
     NotesViewModel notesViewModel;
     FloatingActionButton floatingActionButton;
@@ -45,6 +55,23 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+        FirebaseMessaging.getInstance().getToken()
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        String token = task.getResult();
+                        if (token != null && !token.isEmpty()) {
+                            Log.d("FCM_TOKEN", "✅ Token: " + token);
+                            Toast.makeText(MainActivity.this, "Token: " + token, Toast.LENGTH_LONG).show();
+                        } else {
+                            Log.e("FCM_TOKEN", "❌ Token is null or empty");
+                            Toast.makeText(MainActivity.this, "Token is null", Toast.LENGTH_SHORT).show();
+                        }
+                    } else {
+                        Exception e = task.getException();
+                        Log.e("FCM_TOKEN", "❌ Failed to get token", e);
+                        Toast.makeText(MainActivity.this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                });
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         Window window = getWindow();
@@ -100,9 +127,39 @@ public class MainActivity extends AppCompatActivity {
                 setNotesAdapter(notes);
             }
         });
+        checkAndRequestNotificationPermission();
+
 
     }
+    private void checkAndRequestNotificationPermission() {
+        // Chỉ cần xin quyền trên Android 13 (API 33) trở lên
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
 
+                // Nếu chưa có quyền thì xin
+                ActivityCompat.requestPermissions(
+                        this,
+                        new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                        NOTIFICATION_PERMISSION_CODE
+                );
+            }
+        }
+    }
+
+    // Xử lý kết quả sau khi người dùng chọn cho phép/từ chối
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        if (requestCode == NOTIFICATION_PERMISSION_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                Toast.makeText(this, "Notification permission granted", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, "Notification permission denied", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
     private void loadData(int i) {
         if(i == 0){
             notesViewModel.getAllNotes.observe(this, new Observer<List<Notes>>() {

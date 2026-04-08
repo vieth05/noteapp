@@ -59,6 +59,8 @@ public class NotesAdapter extends RecyclerView.Adapter<NotesAdapter.NotesViewHol
             intent.putExtra("SUBTITLE",notes.get(position).notesSubTitle);
             intent.putExtra("PRIORITY",notes.get(position).notesPriority);
             intent.putExtra("NOTE",notes.get(position).notes);
+            intent.putExtra("REMINDER_TIME", notes.get(position).reminderTime);
+            intent.putExtra("REMINDER_ACTIVE", notes.get(position).reminderActive);
             mainActivity.startActivity(intent);
         });
     }
