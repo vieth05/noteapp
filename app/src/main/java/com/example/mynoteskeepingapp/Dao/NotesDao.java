@@ -12,14 +12,6 @@ import java.util.List;
 
 @Dao
 public interface NotesDao {
-    @Query("SELECT * FROM Notes_Database")
-    LiveData<List<Notes>> getAllNotes();
-
-    @Query("SELECT * FROM Notes_Database ORDER BY notes_priority DESC")
-    LiveData<List<Notes>> highToLow();
-
-    @Query("SELECT * FROM Notes_Database ORDER BY notes_priority ASC")
-    LiveData<List<Notes>> lowToHigh();
 
     @Insert
     void insertNotes(Notes... notes);
@@ -29,4 +21,13 @@ public interface NotesDao {
 
     @Update
     void updateNotes(Notes notes);
+
+    @Query("SELECT * FROM Notes_Database ORDER BY is_pinned DESC, notes_priority DESC")
+    LiveData<List<Notes>> highToLow();
+
+    @Query("SELECT * FROM Notes_Database ORDER BY is_pinned DESC, notes_priority ASC")
+    LiveData<List<Notes>> lowToHigh();
+
+    @Query("SELECT * FROM Notes_Database ORDER BY is_pinned DESC, id DESC")
+    LiveData<List<Notes>> getAllNotes();
 }

@@ -19,6 +19,9 @@
             android:name=".activity.InsertNotesActivity"
             android:exported="false" />
         <activity
+            android:name=".activity.TrashActivity"
+            android:exported="false" />
+        <activity
             android:name=".activity.SplashScreen"
             android:exported="true">
             <intent-filter>

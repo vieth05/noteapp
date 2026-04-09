@@ -16,6 +16,14 @@
             android:background="@drawable/green_shape"
             android:layout_gravity="right"
             android:layout_margin="10dp"/>
+        <ImageButton
+            android:id="@+id/btnPin"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_pin_outline"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_gravity="end"
+            android:layout_margin="8dp" />
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"

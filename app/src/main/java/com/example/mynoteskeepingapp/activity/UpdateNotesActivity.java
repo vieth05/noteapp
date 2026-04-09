@@ -25,6 +25,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.mynoteskeepingapp.R;
 import com.example.mynoteskeepingapp.databinding.ActivityUpdateNotesBinding;
 import com.example.mynoteskeepingapp.model.Notes;
+import com.example.mynoteskeepingapp.viewmodel.BackupViewModel;
 import com.example.mynoteskeepingapp.viewmodel.NotesViewModel;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
@@ -33,7 +34,7 @@ import java.util.Date;
 public class UpdateNotesActivity extends AppCompatActivity {
 
     ActivityUpdateNotesBinding binding;
-    String upTitle, upSubTitle, upPriority, upNote;
+    String upTitle, upSubTitle, upPriority, upNote, upDate;
     NotesViewModel notesViewModel;
     int upId;
 
@@ -76,7 +77,7 @@ public class UpdateNotesActivity extends AppCompatActivity {
         upSubTitle = getIntent().getStringExtra("SUBTITLE");
         upPriority = getIntent().getStringExtra("PRIORITY");
         upNote = getIntent().getStringExtra("NOTE");
-
+        upDate = getIntent().getStringExtra("DATE");
         binding.upNotesTitle.setText(upTitle);
         binding.upNotesSubTitle.setText(upSubTitle);
         binding.upNoteText.setText(upNote);
@@ -152,8 +153,20 @@ public class UpdateNotesActivity extends AppCompatActivity {
             TextView no = view.findViewById(R.id.delete_no);
 
             yes.setOnClickListener(v -> {
-                notesViewModel.deleteNote(upId);
-                Toast.makeText(this, "Note Deleted", Toast.LENGTH_SHORT).show();
+                // Tạo đối tượng Notes hiện tại
+                Notes currentNote = new Notes();
+                currentNote.id = upId;
+                currentNote.notesTitle = upTitle;
+                currentNote.notesSubTitle = upSubTitle;
+                currentNote.notesDate = upDate;
+                currentNote.notes = upNote;
+                currentNote.notesPriority = upPriority;
+
+                BackupViewModel backupViewModel = new ViewModelProvider.AndroidViewModelFactory(
+                        UpdateNotesActivity.this.getApplication()).create(BackupViewModel.class);
+                notesViewModel.deleteNoteWithBackup(currentNote, backupViewModel);
+
+                Toast.makeText(this, "Đã chuyển vào thùng rác", Toast.LENGTH_SHORT).show();
                 finish();
             });
 

@@ -17,5 +17,5 @@
     <style name="Modal" parent="Widget.Design.BottomSheet.Modal">
         <item name="android:background">@drawable/delete_sheet</item>
     </style>
-    <style name="Theme.MyNotesKeepingApp" parent="Base.Theme.MyNotesKeepingApp" />
+    <style name="Theme.MyNotesKeepingApp" parent="Theme.Material3.DayNight.NoActionBar" />
 </resources>

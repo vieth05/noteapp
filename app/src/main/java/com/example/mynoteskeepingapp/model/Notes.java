@@ -18,7 +18,8 @@ public class Notes {
     public String notes;
     @ColumnInfo(name = "notes_priority")
     public String notesPriority;
-
+    @ColumnInfo(name = "is_pinned")
+    public boolean isPinned;
 //    public Notes() {
 //    }
 //
