@@ -7,6 +7,14 @@
         android:icon="@drawable/ic_delete_forever"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_grid"
+        android:title="Lưới"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_list"
+        android:title="Hàng"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/app_bar_search"
         android:title="Search"
         app:showAsAction="always"

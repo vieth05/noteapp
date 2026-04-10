@@ -37,6 +37,8 @@ public class NotesViewModel extends AndroidViewModel {
     public void updateNote(Notes notes) {
         repository.updateNotes(notes);
     }
+
+    // Trong NotesViewModel.java
     public void deleteNoteWithBackup(Notes note, BackupViewModel backupViewModel) {
         BackupNote backup = new BackupNote();
         backup.originalId = note.id;
