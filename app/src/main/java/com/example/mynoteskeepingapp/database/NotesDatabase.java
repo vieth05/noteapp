@@ -32,7 +32,6 @@ public abstract class NotesDatabase extends RoomDatabase {
     static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override
         public void migrate(SupportSQLiteDatabase database) {
-            // Thêm cột is_pinned cho bảng Notes (dùng cho tính năng ghim)
             database.execSQL("ALTER TABLE Notes_Database ADD COLUMN is_pinned INTEGER NOT NULL DEFAULT 0");
             // Tạo bảng backup_notes
             database.execSQL("CREATE TABLE IF NOT EXISTS `backup_notes` (" +

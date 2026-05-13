@@ -15,7 +15,6 @@ public interface NotesDao {
 
     @Insert
     void insertNotes(Notes... notes);
-
     @Query("DELETE FROM Notes_Database WHERE Notes_Database.id=:id")
     void deleteNotes(int id);
 
